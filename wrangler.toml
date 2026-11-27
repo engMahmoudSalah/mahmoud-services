@@ -1,0 +1,14 @@
+name = "services"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# KV (المستخدم حالياً)
+[[kv_namespaces]]
+binding = "REQUESTS"
+id = "141ee7ff62434aaf846d7f0050464808"
+
+# D1 (الأفضل: شيل التعليق وحط الـ id لما الداتابيز تتعمل)
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "services-db"
+# database_id = "PUT-DATABASE-ID-HERE"
