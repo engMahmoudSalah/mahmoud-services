@@ -522,7 +522,7 @@ function homePage() {
             </div>
           </div>
           <div>
-            <form id="f" novalidate>
+            <form id="f" novalidate onsubmit="return false">
               <div class="field">
                 <label for="name">اسمك</label>
                 <input id="name" name="name" type="text" autocomplete="name" placeholder="محمود، سارة، أو اسم شركتك" required>
@@ -611,13 +611,14 @@ function homePage() {
   form.addEventListener('submit',async function(e){
     e.preventDefault();
     if(sending) return;
+    var el=function(id){ return document.getElementById(id); };
     var data={
-      name:form.name.value.trim(),
-      contact:form.contact.value.trim(),
-      project:form.project.value.trim(),
+      name:el('name').value.trim(),
+      contact:el('contact').value.trim(),
+      project:el('project').value.trim(),
       budget:budget,
-      site:form.site.value,
-      t:Number(form.t.value)
+      site:el('site').value,
+      t:Number(el('t').value)
     };
     if(data.name.length<2){ return say('اكتب اسمك الأول عشان أعرف أرد عليك.', 'err'); }
     if(data.contact.length<4){ return say('محتاج وسيلة تواصل واحدة على الأقل.', 'err'); }
@@ -634,7 +635,7 @@ function homePage() {
         send.textContent='اتبعت';
       }else if(j.fallback==='mailto'){
         var mail='mailto:${BRAND.email}?subject='+encodeURIComponent('طلب مشروع من '+data.name)+
-          '&body='+encodeURIComponent(data.project+'\n\nالميزانية: '+data.budget+'\nالتواصل: '+data.contact);
+          '&body='+encodeURIComponent(data.project+' | الميزانية: '+data.budget+' | التواصل: '+data.contact);
         msg.innerHTML='الاستقبال وقع دلوقتي، ومش عايز طلبك يضيع. اضغط على اللينك ده وهيفتح إيميل جاهز فيه كل التفاصيل: <a href="'+mail+'" style="border-bottom:1px solid currentColor">ابعت على الإيميل</a>';
         msg.className='msg show err';
         send.disabled=false; send.textContent='ابعت الطلب';
